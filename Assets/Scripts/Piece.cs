@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Piece : MonoBehaviour
 {
@@ -15,6 +16,16 @@ public class Piece : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Keyboard.current.leftArrowKey.wasPressedThisFrame && transform.position.x > 1)
+        {
+            transform.position += Vector3.left;
+        }
+
+        if (Keyboard.current.rightArrowKey.wasPressedThisFrame && transform.position.x < 5)
+        {
+            transform.position += Vector3.right;
+        }
+        
         timer += Time.deltaTime;
 
         if (timer >= fallInterval)
