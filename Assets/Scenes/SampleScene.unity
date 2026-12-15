@@ -392,7 +392,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 538166600}
-  - component: {fileID: 538166599}
+  - component: {fileID: 538166601}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -400,19 +400,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &538166599
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 538166598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23fe61f3fc6045727aee9c9a3856b710, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  piecePrefab: {fileID: 8982214531324526074, guid: 7593f4c8c13b366f7b84f890700a6854, type: 3}
 --- !u!4 &538166600
 Transform:
   m_ObjectHideFlags: 0
@@ -428,6 +415,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &538166601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538166598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2394c683d7745414e89f2ffd7d39fbb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  piecePrefab: {fileID: 4646578478352844228, guid: 7593f4c8c13b366f7b84f890700a6854, type: 3}
+  spawnPosition: {x: 3, y: 10, z: 1}
+  fallInterval: 1
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
