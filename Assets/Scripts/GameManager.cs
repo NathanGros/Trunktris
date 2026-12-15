@@ -11,26 +11,31 @@ public class GameManager : MonoBehaviour
     
     private Piece _currentPiece;
     
+    private Grid _grid;
+    
     void Start()
     {
+        _grid = new Grid();
         SpawnPiece();
     }
     
     private void SpawnPiece()
     {
         _currentPiece = Instantiate(piecePrefab, spawnPosition, Quaternion.identity);
+        _currentPiece.x = 2;
+        _currentPiece.y = 9;
     }
 
     private void Update()
     {
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
         {
-            _currentPiece.MoveLeft();
+            _currentPiece.MoveLeft(_grid);
         }
 
         if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
         {
-            _currentPiece.MoveRight();
+            _currentPiece.MoveRight(_grid);
         }
         
         _timer += Time.deltaTime;
@@ -39,10 +44,13 @@ public class GameManager : MonoBehaviour
         {
             _timer -= fallInterval;
             
-            if (_currentPiece.CanFall())
+            if (_currentPiece.CanFall(_grid))
                 _currentPiece.Fall();
             else
+            {
+                _grid.PlacePiece(_currentPiece);
                 SpawnPiece();
+            }
         }
     }
 }
