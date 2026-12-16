@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     public Piece[] piecePrefabs;
-    public Vector3 spawnPosition = new Vector3(3, 10, 1);
     
     public float fallInterval = 1f;
     private float _timer;
@@ -24,9 +23,10 @@ public class GameManager : MonoBehaviour
         int typeId = Random.Range(0, piecePrefabs.Length);
         Piece prefab = piecePrefabs[typeId];
         PieceType type = prefab.type;
+        Vector3 spawnPosition = new Vector3(prefab.spawnX, prefab.spawnY, 1);
         _currentPiece = Instantiate(prefab, spawnPosition, Quaternion.identity);
-        _currentPiece.x = 2;
-        _currentPiece.y = 9;
+        _currentPiece.x = prefab.spawnX;
+        _currentPiece.y = prefab.spawnY;
         _currentPiece.type = type;
     }
 

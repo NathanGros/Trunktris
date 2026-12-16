@@ -427,8 +427,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2394c683d7745414e89f2ffd7d39fbb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  piecePrefab: {fileID: 4646578478352844228, guid: 7593f4c8c13b366f7b84f890700a6854, type: 3}
-  spawnPosition: {x: 3, y: 10, z: 1}
+  piecePrefabs:
+  - {fileID: 4646578478352844228, guid: 7593f4c8c13b366f7b84f890700a6854, type: 3}
+  - {fileID: 4646578478352844228, guid: 475a6deb0072f13f282deb70f331494d, type: 3}
+  - {fileID: 4646578478352844228, guid: f85c2702c142a14d78441641d201a97e, type: 3}
+  - {fileID: 4646578478352844228, guid: 3c8283b454d6030fab231fcced26048f, type: 3}
+  - {fileID: 4646578478352844228, guid: a9ea3d0e8a5b88637a747ca7bbe7d694, type: 3}
+  - {fileID: 4646578478352844228, guid: a6804847e4a96a37cac5e2bc9237609b, type: 3}
+  - {fileID: 4646578478352844228, guid: bb7d2e4f0d9be577eb7bafb11897665d, type: 3}
   fallInterval: 1
 --- !u!1 &832575517
 GameObject:

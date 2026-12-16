@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Piece : MonoBehaviour
 {
+    public int spawnX;
+    public int spawnY;
     public int x;
     public int y;
     public PieceType type;
@@ -16,7 +18,7 @@ public class Piece : MonoBehaviour
             PieceType.L => new[] { (0, 0), (1, 0), (2, 0), (2, 1) },
             PieceType.J => new[] { (0, 0), (1, 0), (2, 0), (0, 1) },
             PieceType.S => new[] { (0, 0), (1, 0), (1, 1), (2, 1) },
-            PieceType.Z => new[] { (0, 0), (1, 0), (-1, 1), (0, 1) },
+            PieceType.Z => new[] { (1, 0), (2, 0), (0, 1), (1, 1) },
             _ => new[] { (0, 0) }
         };
     }
