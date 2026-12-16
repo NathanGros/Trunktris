@@ -4,10 +4,26 @@ public class Piece : MonoBehaviour
 {
     public int x;
     public int y;
-    public readonly (int x, int y)[] shape = { (0, 0), (1, 0), (0, 1), (1, 1) };
+    public PieceType type;
+
+    public (int x, int y)[] GetShape()
+    {
+        return type switch
+        {
+            PieceType.O => new[] { (0, 0), (1, 0), (0, 1), (1, 1) },
+            PieceType.I => new[] { (0, 0), (1, 0), (2, 0), (3, 0) },
+            PieceType.T => new[] { (0, 0), (1, 0), (2, 0), (1, 1) },
+            PieceType.L => new[] { (0, 0), (1, 0), (2, 0), (2, 1) },
+            PieceType.J => new[] { (0, 0), (1, 0), (2, 0), (0, 1) },
+            PieceType.S => new[] { (0, 0), (1, 0), (1, 1), (2, 1) },
+            PieceType.Z => new[] { (0, 0), (1, 0), (-1, 1), (0, 1) },
+            _ => new[] { (0, 0) }
+        };
+    }
 
     private bool CanMoveLeft(Grid grid)
     {
+        (int x, int y)[] shape = GetShape();
         for (int i = 0; i < shape.Length; i++)
         {
             int cellX = x + shape[i].x - 1;
@@ -30,6 +46,7 @@ public class Piece : MonoBehaviour
 
     private bool CanMoveRight(Grid grid)
     {
+        (int x, int y)[] shape = GetShape();
         for (int i = 0; i < shape.Length; i++)
         {
             int cellX = x + shape[i].x + 1;
@@ -58,6 +75,7 @@ public class Piece : MonoBehaviour
 
     public bool CanFall(Grid grid)
     {
+        (int x, int y)[] shape = GetShape();
         for (int i = 0; i < shape.Length; i++)
         {
             int cellX = x + shape[i].x;

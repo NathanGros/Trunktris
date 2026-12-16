@@ -16,10 +16,11 @@ public class Grid
 
     public void PlacePiece(Piece piece)
     {
-        for (int i = 0; i < piece.shape.Length; i++)
+        (int x, int y)[] shape = piece.GetShape();
+        for (int i = 0; i < shape.Length; i++)
         {
-            int cellX = piece.x + piece.shape[i].x;
-            int cellY = piece.y + piece.shape[i].y;
+            int cellX = piece.x + shape[i].x;
+            int cellY = piece.y + shape[i].y;
             if  (cellX < 0 || cellX >= width || cellY < 0 || cellY >= height)
                 continue;
             cells[cellX, cellY] = true;
