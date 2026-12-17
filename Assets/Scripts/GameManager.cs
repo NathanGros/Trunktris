@@ -28,6 +28,16 @@ public class GameManager : MonoBehaviour
         _currentPiece.x = prefab.spawnX;
         _currentPiece.y = prefab.spawnY;
         _currentPiece.setType(type);
+        if (_currentPiece.IsPositionIllegal(_grid))
+        {
+            foreach (Piece piece in FindObjectsByType<Piece>(FindObjectsSortMode.None))
+            {
+                if (piece == _currentPiece)
+                    continue;
+                Destroy(piece.gameObject);
+            }
+            _grid.ResetGrid();
+        }
     }
 
     private void Update()

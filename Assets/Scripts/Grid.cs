@@ -26,4 +26,9 @@ public class Grid
             cells[cellX, cellY] = true;
         }
     }
+
+    public void ResetGrid()
+    {
+        cells = new bool[width, height];
+    }
 }

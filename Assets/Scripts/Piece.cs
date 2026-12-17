@@ -14,6 +14,20 @@ public class Piece : MonoBehaviour
         return _shape;
     }
 
+    public bool IsPositionIllegal(Grid grid)
+    {
+        for (int i = 0; i < _shape.Length; i++)
+        {
+            int cellX = x + _shape[i].x;
+            int cellY = y + _shape[i].y;
+            if  (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
+                return true;
+            if (grid.IsFilled(cellX, cellY))
+                return true;
+        }
+        return false;
+    }
+
     public void setType(PieceType newType)
     {
         type = newType;
