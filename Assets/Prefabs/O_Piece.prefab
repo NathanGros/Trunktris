@@ -496,7 +496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbe4ccdb8a1de393b6b2010f2657806, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  spawnX: 3
+  spawnX: 2
   spawnY: 10
   x: 0
   y: 0

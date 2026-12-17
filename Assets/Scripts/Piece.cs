@@ -34,18 +34,20 @@ public class Piece : MonoBehaviour
         _shape = type switch
         {
             PieceType.O => new[] { (0, 0), (1, 0), (0, 1), (1, 1) },
-            PieceType.I => new[] { (0, 0), (1, 0), (2, 0), (3, 0) },
-            PieceType.T => new[] { (0, 0), (1, 0), (2, 0), (1, 1) },
-            PieceType.L => new[] { (0, 0), (1, 0), (2, 0), (2, 1) },
-            PieceType.J => new[] { (0, 0), (1, 0), (2, 0), (0, 1) },
-            PieceType.S => new[] { (0, 0), (1, 0), (1, 1), (2, 1) },
-            PieceType.Z => new[] { (1, 0), (2, 0), (0, 1), (1, 1) },
+            PieceType.I => new[] { (-1, 0), (0, 0), (1, 0), (2, 0) },
+            PieceType.T => new[] { (-1, 0), (0, 0), (1, 0), (0, 1) },
+            PieceType.L => new[] { (-1, 0), (0, 0), (1, 0), (1, 1) },
+            PieceType.J => new[] { (-1, 0), (0, 0), (1, 0), (-1, 1) },
+            PieceType.S => new[] { (-1, 0), (0, 0), (0, 1), (1, 1) },
+            PieceType.Z => new[] { (0, 0), (1, 0), (-1, 1), (0, 1) },
             _ => new[] { (0, 0) }
         };
     }
 
     public void RotateClockwise(Grid grid)
     {
+        if (type == PieceType.O)
+            return;
         (int x, int y)[] newShape = new (int x, int y)[_shape.Length];
         for (int i = 0; i < _shape.Length; i++)
         {
