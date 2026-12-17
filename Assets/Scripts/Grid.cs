@@ -43,9 +43,26 @@ public class Grid
         }
     }
 
+    private void MoveDownAboveHeight(int rowHeight)
+    {
+        for (int y = rowHeight + 1; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (cells[x, y] == null)
+                    continue;
+                cells[x, y].transform.position += Vector3.down;
+                cells[x, y - 1] = cells[x, y];
+                cells[x, y] = null;
+            }
+        }
+    }
+
     public void TryClearRows()
     {
-        bool hasClearedRow = false;
+        int[] rowsCleared = new int[height];
+        int nbRowsCleared = 0;
+        
         for (int y = 0; y < height; y++)
         {
             bool rowFull = true;
@@ -61,11 +78,17 @@ public class Grid
             if (rowFull)
             {
                 ClearRow(y);
-                hasClearedRow = true;
+                rowsCleared[nbRowsCleared++] = y;
             }
         }
-        if (hasClearedRow)
+        
+        if (nbRowsCleared > 0)
             CleanEmptyObjects();
+
+        for (int i = nbRowsCleared - 1; i >= 0; i--)
+        {
+            MoveDownAboveHeight(rowsCleared[i]);
+        }
     }
 
     private void ClearCell(int x, int y)
