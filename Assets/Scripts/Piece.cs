@@ -30,17 +30,30 @@ public class Piece : MonoBehaviour
         };
     }
 
-    public void RotateClockwise()
+    public void RotateClockwise(Grid grid)
     {
-        transform.Rotate(0, 0, -90);
+        (int x, int y)[] newShape = new (int x, int y)[_shape.Length];
         for (int i = 0; i < _shape.Length; i++)
         {
             int cellX = _shape[i].x;
             int cellY = _shape[i].y;
             int newCellX = cellY;
             int newCellY = -cellX;
-            _shape[i] = (newCellX, newCellY);
+            newShape[i] = (newCellX, newCellY);
         }
+
+        for (int i = 0; i < newShape.Length; i++)
+        {
+            int cellX = x + newShape[i].x;
+            int cellY = y + newShape[i].y;
+            if  (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
+                return;
+            if (grid.IsFilled(cellX, cellY))
+                return;
+        }
+
+        transform.Rotate(0, 0, -90);
+        _shape = newShape;
     }
 
     private bool CanMoveLeft(Grid grid)
