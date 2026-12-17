@@ -53,6 +53,12 @@ public class GameManager : MonoBehaviour
                 _currentPiece.Fall();
         }
         
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            while (_currentPiece.CanFall(_grid))
+                _currentPiece.Fall();
+        }
+        
         _timer += Time.deltaTime;
 
         if (_timer >= fallInterval)
