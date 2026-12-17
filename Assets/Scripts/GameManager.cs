@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
         int typeId = Random.Range(0, piecePrefabs.Length);
         Piece prefab = piecePrefabs[typeId];
         PieceType type = prefab.type;
-        Vector3 spawnPosition = new Vector3(prefab.spawnX, prefab.spawnY, 1);
+        Vector3 spawnPosition = new Vector3(0.5f + prefab.spawnX, 0.5f + prefab.spawnY, 1);
         _currentPiece = Instantiate(prefab, spawnPosition, Quaternion.identity);
         _currentPiece.x = prefab.spawnX;
         _currentPiece.y = prefab.spawnY;
