@@ -1,34 +1,41 @@
+using UnityEngine;
+
 public class Grid
 {
     public int width = 6;
     public int height = 12;
-    bool[,] cells;
+    GameObject[,] cells;
 
     public Grid()
     {
-        cells = new bool[width, height];
+        cells = new GameObject[width, height];
     }
 
     public bool IsFilled(int x, int y)
     {
-        return cells[x, y];
+        return cells[x, y] != null;
     }
 
     public void PlacePiece(Piece piece)
     {
-        (int x, int y)[] shape = piece.GetShape();
-        for (int i = 0; i < shape.Length; i++)
+        Vector3 piecePosition = piece.transform.position;
+
+        foreach (Transform block in piece.transform)
         {
-            int cellX = piece.x + shape[i].x;
-            int cellY = piece.y + shape[i].y;
-            if  (cellX < 0 || cellX >= width || cellY < 0 || cellY >= height)
+            Vector3 offset = block.position - piecePosition;
+
+            int cellX = piece.x + Mathf.RoundToInt(offset.x);
+            int cellY = piece.y + Mathf.RoundToInt(offset.y);
+
+            if (cellX < 0 || cellX >= width || cellY < 0 || cellY >= height)
                 continue;
-            cells[cellX, cellY] = true;
+
+            cells[cellX, cellY] = block.gameObject;
         }
     }
 
     public void ResetGrid()
     {
-        cells = new bool[width, height];
+        cells = new GameObject[width, height];
     }
 }
