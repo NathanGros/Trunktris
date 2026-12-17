@@ -80,6 +80,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 _grid.PlacePiece(_currentPiece);
+                _grid.TryClearRows();
                 SpawnPiece();
             }
         }

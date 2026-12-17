@@ -34,6 +34,56 @@ public class Grid
         }
     }
 
+    private void CleanEmptyObjects()
+    {
+        foreach (Piece piece in Object.FindObjectsByType<Piece>())
+        {
+            if (piece.transform.childCount == 0)
+                Object.Destroy(piece.gameObject);
+        }
+    }
+
+    public void TryClearRows()
+    {
+        bool hasClearedRow = false;
+        for (int y = 0; y < height; y++)
+        {
+            bool rowFull = true;
+            for (int x = 0; x < width; x++)
+            {
+                if (cells[x, y] == null)
+                {
+                    rowFull = false;
+                    break;
+                }
+            }
+
+            if (rowFull)
+            {
+                ClearRow(y);
+                hasClearedRow = true;
+            }
+        }
+        if (hasClearedRow)
+            CleanEmptyObjects();
+    }
+
+    private void ClearCell(int x, int y)
+    {
+        if (cells[x, y] == null)
+            return;
+        Object.Destroy(cells[x, y]);
+        cells[x, y] = null;
+    }
+
+    public void ClearRow(int y)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            ClearCell(x, y);
+        }
+    }
+
     public void ResetGrid()
     {
         cells = new GameObject[width, height];
