@@ -47,6 +47,12 @@ public class GameManager : MonoBehaviour
             _currentPiece.RotateClockwise(_grid);
         }
         
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        {
+            if (_currentPiece.CanFall(_grid))
+                _currentPiece.Fall();
+        }
+        
         _timer += Time.deltaTime;
 
         if (_timer >= fallInterval)
