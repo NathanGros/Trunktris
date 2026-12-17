@@ -58,18 +58,80 @@ public class Piece : MonoBehaviour
             newShape[i] = (newCellX, newCellY);
         }
 
+        // Normal rotate
+        bool canRotate = true;
         for (int i = 0; i < newShape.Length; i++)
         {
             int cellX = x + newShape[i].x;
             int cellY = y + newShape[i].y;
-            if  (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
-                return;
+            if (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
+            {
+                canRotate = false;
+                break;
+            }
             if (grid.IsFilled(cellX, cellY))
-                return;
+            {
+                canRotate = false;
+                break;
+            }
         }
-
-        transform.Rotate(0, 0, -90);
-        _shape = newShape;
+        if (canRotate)
+        {
+            transform.Rotate(0, 0, -90);
+            _shape = newShape;
+            return;
+        }
+        
+        // Left wall kick
+        canRotate = true;
+        for (int i = 0; i < newShape.Length; i++)
+        {
+            int cellX = x + newShape[i].x + 1;
+            int cellY = y + newShape[i].y;
+            if (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
+            {
+                canRotate = false;
+                break;
+            }
+            if (grid.IsFilled(cellX, cellY))
+            {
+                canRotate = false;
+                break;
+            }
+        }
+        if (canRotate)
+        {
+            transform.Rotate(0, 0, -90);
+            transform.position += Vector3.right;
+            _shape = newShape;
+            x++;
+            return;
+        }
+        
+        // Right wall kick
+        canRotate = true;
+        for (int i = 0; i < newShape.Length; i++)
+        {
+            int cellX = x + newShape[i].x - 1;
+            int cellY = y + newShape[i].y;
+            if (cellX < 0 || cellY < 0 || cellX >= grid.width || cellY >= grid.height)
+            {
+                canRotate = false;
+                break;
+            }
+            if (grid.IsFilled(cellX, cellY))
+            {
+                canRotate = false;
+                break;
+            }
+        }
+        if (canRotate)
+        {
+            transform.Rotate(0, 0, -90);
+            transform.position += Vector3.left;
+            _shape = newShape;
+            x--;
+        }
     }
 
     private bool CanMoveLeft(Grid grid)
