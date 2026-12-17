@@ -41,6 +41,11 @@ public class GameManager : MonoBehaviour
         {
             _currentPiece.MoveRight(_grid);
         }
+
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+        {
+            _currentPiece.RotateClockwise();
+        }
         
         _timer += Time.deltaTime;
 
