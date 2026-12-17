@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
         _currentPiece.setType(type);
         if (_currentPiece.IsPositionIllegal(_grid))
         {
-            foreach (Piece piece in FindObjectsByType<Piece>(FindObjectsSortMode.None))
+            foreach (Piece piece in FindObjectsByType<Piece>())
             {
                 if (piece == _currentPiece)
                     continue;
