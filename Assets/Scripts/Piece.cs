@@ -7,10 +7,17 @@ public class Piece : MonoBehaviour
     public int x;
     public int y;
     public PieceType type;
+    private (int x, int y)[] _shape;
 
     public (int x, int y)[] GetShape()
     {
-        return type switch
+        return _shape;
+    }
+
+    public void setType(PieceType newType)
+    {
+        type = newType;
+        _shape = type switch
         {
             PieceType.O => new[] { (0, 0), (1, 0), (0, 1), (1, 1) },
             PieceType.I => new[] { (0, 0), (1, 0), (2, 0), (3, 0) },
@@ -25,11 +32,10 @@ public class Piece : MonoBehaviour
 
     private bool CanMoveLeft(Grid grid)
     {
-        (int x, int y)[] shape = GetShape();
-        for (int i = 0; i < shape.Length; i++)
+        for (int i = 0; i < _shape.Length; i++)
         {
-            int cellX = x + shape[i].x - 1;
-            int cellY = y + shape[i].y;
+            int cellX = x + _shape[i].x - 1;
+            int cellY = y + _shape[i].y;
             if  (cellX < 0)
                 return false;
             if (grid.IsFilled(cellX, cellY))
@@ -48,11 +54,10 @@ public class Piece : MonoBehaviour
 
     private bool CanMoveRight(Grid grid)
     {
-        (int x, int y)[] shape = GetShape();
-        for (int i = 0; i < shape.Length; i++)
+        for (int i = 0; i < _shape.Length; i++)
         {
-            int cellX = x + shape[i].x + 1;
-            int cellY = y + shape[i].y;
+            int cellX = x + _shape[i].x + 1;
+            int cellY = y + _shape[i].y;
             if  (cellX >= grid.width)
                 return false;
             if (grid.IsFilled(cellX, cellY))
@@ -77,11 +82,10 @@ public class Piece : MonoBehaviour
 
     public bool CanFall(Grid grid)
     {
-        (int x, int y)[] shape = GetShape();
-        for (int i = 0; i < shape.Length; i++)
+        for (int i = 0; i < _shape.Length; i++)
         {
-            int cellX = x + shape[i].x;
-            int cellY = y + shape[i].y - 1;
+            int cellX = x + _shape[i].x;
+            int cellY = y + _shape[i].y - 1;
             if  (cellY < 0)
                 return false;
             if (grid.IsFilled(cellX, cellY))

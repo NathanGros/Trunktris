@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
         _currentPiece = Instantiate(prefab, spawnPosition, Quaternion.identity);
         _currentPiece.x = prefab.spawnX;
         _currentPiece.y = prefab.spawnY;
-        _currentPiece.type = type;
+        _currentPiece.setType(type);
     }
 
     private void Update()
