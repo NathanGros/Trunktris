@@ -99,14 +99,30 @@ public class Grid
     {
         if (cells[x, y, 0] == null)
             return;
+        
+        int floatCheckIndex = -1;
         for (int z = depth - 2; z >= 0; z--)
         {
             if (cells[x, y, z] == null)
                 continue;
+            if (floatCheckIndex == -1)
+                floatCheckIndex = z + 1;
             cells[x, y, z].transform.position += Vector3.forward;
             cells[x, y, z + 1] = cells[x, y, z];
             cells[x, y, z] = null;
         }
+
+        if (y == 0)
+            return;
+        int newY = y;
+        while (newY > 0 && cells[x, newY - 1, floatCheckIndex] == null)
+            newY--;
+        int deltaY = y - newY;
+        if (deltaY == 0)
+            return;
+        cells[x, y, floatCheckIndex].transform.position += deltaY * Vector3.down;
+        cells[x, newY, floatCheckIndex] = cells[x, y, floatCheckIndex];
+        cells[x, y, floatCheckIndex] = null;
     }
 
     public bool ClearRow(int y)
