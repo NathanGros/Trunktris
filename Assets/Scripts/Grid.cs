@@ -4,16 +4,17 @@ public class Grid
 {
     public int width = 6;
     public int height = 12;
-    GameObject[,] cells;
+    public int depth = 10;
+    GameObject[,,] cells;
 
     public Grid()
     {
-        cells = new GameObject[width, height];
+        cells = new GameObject[width, height, depth];
     }
 
     public bool IsFilled(int x, int y)
     {
-        return cells[x, y] != null;
+        return cells[x, y, 0] != null;
     }
 
     public void PlacePiece(Piece piece)
@@ -30,7 +31,7 @@ public class Grid
             if (cellX < 0 || cellX >= width || cellY < 0 || cellY >= height)
                 continue;
 
-            cells[cellX, cellY] = block.gameObject;
+            cells[cellX, cellY, 0] = block.gameObject;
         }
     }
 
@@ -49,11 +50,11 @@ public class Grid
         {
             for (int x = 0; x < width; x++)
             {
-                if (cells[x, y] == null)
+                if (cells[x, y, 0] == null)
                     continue;
-                cells[x, y].transform.position += Vector3.down;
-                cells[x, y - 1] = cells[x, y];
-                cells[x, y] = null;
+                cells[x, y, 0].transform.position += Vector3.down;
+                cells[x, y - 1, 0] = cells[x, y, 0];
+                cells[x, y, 0] = null;
             }
         }
     }
@@ -68,7 +69,7 @@ public class Grid
             bool rowFull = true;
             for (int x = 0; x < width; x++)
             {
-                if (cells[x, y] == null)
+                if (cells[x, y, 0] == null)
                 {
                     rowFull = false;
                     break;
@@ -93,10 +94,11 @@ public class Grid
 
     private void ClearCell(int x, int y)
     {
-        if (cells[x, y] == null)
+        if (cells[x, y, 0] == null)
             return;
-        Object.Destroy(cells[x, y]);
-        cells[x, y] = null;
+        cells[x, y, 0].transform.position += Vector3.forward;
+        cells[x, y, 1] = cells[x, y, 0];
+        cells[x, y, 0] = null;
     }
 
     public void ClearRow(int y)
@@ -109,6 +111,6 @@ public class Grid
 
     public void ResetGrid()
     {
-        cells = new GameObject[width, height];
+        cells = new GameObject[width, height, depth];
     }
 }
