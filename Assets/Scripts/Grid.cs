@@ -1,10 +1,12 @@
+using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class Grid
 {
     public int width = 6;
     public int height = 12;
-    public int depth = 10;
+    public int depth = 9;
     GameObject[,,] cells;
 
     public Grid()
@@ -78,8 +80,9 @@ public class Grid
 
             if (rowFull)
             {
-                ClearRow(y);
-                rowsCleared[nbRowsCleared++] = y;
+                bool rowCleared = ClearRow(y);
+                if (rowCleared)
+                    rowsCleared[nbRowsCleared++] = y;
             }
         }
         
@@ -96,17 +99,26 @@ public class Grid
     {
         if (cells[x, y, 0] == null)
             return;
-        cells[x, y, 0].transform.position += Vector3.forward;
-        cells[x, y, 1] = cells[x, y, 0];
-        cells[x, y, 0] = null;
+        for (int z = depth - 2; z >= 0; z--)
+        {
+            if (cells[x, y, z] == null)
+                continue;
+            cells[x, y, z].transform.position += Vector3.forward;
+            cells[x, y, z + 1] = cells[x, y, z];
+            cells[x, y, z] = null;
+        }
     }
 
-    public void ClearRow(int y)
+    public bool ClearRow(int y)
     {
+        if (cells[0, y, depth - 1] != null)
+            return false;
         for (int x = 0; x < width; x++)
         {
             ClearCell(x, y);
         }
+
+        return true;
     }
 
     public void ResetGrid()
