@@ -100,6 +100,9 @@ public class Grid
         if (cells[x, y, 0] == null)
             return;
         
+        Renderer r = cells[x, y, 0].GetComponent<Renderer>();
+        r.material.color = Color.Lerp(r.material.color, Color.black, 0.6f);
+        
         int floatCheckIndex = -1;
         for (int z = depth - 2; z >= 0; z--)
         {
