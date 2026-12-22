@@ -9,25 +9,41 @@ public class GameManager : MonoBehaviour
     private float _timer;
     
     private Piece _currentPiece;
+    private Piece _nextPiece;
     
     private Grid _grid;
     
     void Start()
     {
         _grid = new Grid();
+        SpawnNextPiece();
         SpawnPiece();
     }
-    
-    private void SpawnPiece()
+
+    private Piece NewRandomPrefab()
     {
         int typeId = Random.Range(0, piecePrefabs.Length);
         Piece prefab = piecePrefabs[typeId];
         PieceType type = prefab.type;
-        Vector3 spawnPosition = new Vector3(0.5f + prefab.spawnX, 0.5f + prefab.spawnY, 1.5f);
-        _currentPiece = Instantiate(prefab, spawnPosition, Quaternion.identity);
-        _currentPiece.x = prefab.spawnX;
-        _currentPiece.y = prefab.spawnY;
-        _currentPiece.setType(type);
+        Piece piece = Instantiate(prefab, new Vector3(), Quaternion.identity);
+        piece.setType(type);
+        return piece;
+    }
+
+    private void SpawnNextPiece()
+    {
+        _nextPiece = NewRandomPrefab();
+        Vector3 position = new Vector3(2f, -2.5f, -0.5f);
+        _nextPiece.transform.position = position;
+    }
+    
+    private void SpawnPiece()
+    {
+        _currentPiece = _nextPiece;
+        Vector3 spawnPosition = new Vector3(0.5f + _currentPiece.spawnX, 0.5f + _currentPiece.spawnY, 1.5f);
+        _currentPiece.transform.position = spawnPosition;
+        _currentPiece.x = _currentPiece.spawnX;
+        _currentPiece.y = _currentPiece.spawnY;
         if (_currentPiece.IsPositionIllegal(_grid))
         {
             foreach (Piece piece in FindObjectsByType<Piece>())
@@ -38,6 +54,7 @@ public class GameManager : MonoBehaviour
             }
             _grid.ResetGrid();
         }
+        SpawnNextPiece();
     }
 
     private void Update()
