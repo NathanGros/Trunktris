@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     private void SpawnNextPiece()
     {
         _nextPiece = NewRandomPrefab();
-        Vector3 position = new Vector3(2f, -2.5f, -0.5f);
+        Vector3 position = new Vector3(0.5f, -2.5f, -0.5f);
         _nextPiece.transform.position = position;
     }
     
