@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -9,9 +8,12 @@ public class Grid
     public int depth = 9;
     GameObject[,,] cells;
 
-    public Grid()
+    private ScoreManager _scoreManager;
+
+    public Grid(ScoreManager scoreManager)
     {
         cells = new GameObject[width, height, depth];
+        _scoreManager = scoreManager;
     }
 
     public bool IsFilled(int x, int y)
@@ -95,14 +97,16 @@ public class Grid
         }
     }
 
-    private void ClearCell(int x, int y)
+    private (int z, int y) ClearCell(int x, int y)
     {
         if (cells[x, y, 0] == null)
-            return;
+            return (0, 0);
         
+        // Dim black
         Renderer r = cells[x, y, 0].GetComponent<Renderer>();
         r.material.color = Color.Lerp(r.material.color, Color.black, 0.6f);
         
+        // Push back everything and retrieve gravity check index
         int floatCheckIndex = -1;
         for (int z = depth - 2; z >= 0; z--)
         {
@@ -115,27 +119,33 @@ public class Grid
             cells[x, y, z] = null;
         }
 
+        // Apply gravity
         if (y == 0)
-            return;
+            return (floatCheckIndex, y);
         int newY = y;
         while (newY > 0 && cells[x, newY - 1, floatCheckIndex] == null)
             newY--;
         int deltaY = y - newY;
         if (deltaY == 0)
-            return;
+            return (floatCheckIndex, y);
         cells[x, y, floatCheckIndex].transform.position += deltaY * Vector3.down;
         cells[x, newY, floatCheckIndex] = cells[x, y, floatCheckIndex];
         cells[x, y, floatCheckIndex] = null;
+        return (floatCheckIndex, newY);
     }
 
     public bool ClearRow(int y)
     {
         if (cells[0, y, depth - 1] != null)
             return false;
+        int rowY = 0;
+        int rowZ = 0;
         for (int x = 0; x < width; x++)
         {
-            ClearCell(x, y);
+            (rowZ, rowY) = ClearCell(x, y);
         }
+        
+        _scoreManager.ScoreRow(rowY, rowZ);
 
         return true;
     }

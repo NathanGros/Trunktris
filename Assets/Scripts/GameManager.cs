@@ -13,9 +13,12 @@ public class GameManager : MonoBehaviour
     
     private Grid _grid;
     
+    private ScoreManager _scoreManager;
+    
     void Start()
     {
-        _grid = new Grid();
+        _scoreManager = new ScoreManager();
+        _grid = new Grid(_scoreManager);
         SpawnNextPiece();
         SpawnPiece();
     }
@@ -35,6 +38,7 @@ public class GameManager : MonoBehaviour
         _nextPiece = NewRandomPrefab();
         Vector3 position = new Vector3(0.5f, -2.5f, -0.5f);
         _nextPiece.transform.position = position;
+        _scoreManager.ScorePiece();
     }
     
     private void SpawnPiece()
@@ -53,6 +57,7 @@ public class GameManager : MonoBehaviour
                 Destroy(piece.gameObject);
             }
             _grid.ResetGrid();
+            _scoreManager.ResetScore();
         }
         SpawnNextPiece();
     }
