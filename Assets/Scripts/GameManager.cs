@@ -16,13 +16,25 @@ public class GameManager : MonoBehaviour
     
     private ScoreManager _scoreManager;
     public TMP_Text scoreText;
+
+    private int _hiddenLayer;
+    private int _defaultLayer;
     
     void Start()
     {
         _scoreManager = new ScoreManager(scoreText);
         _grid = new Grid(_scoreManager);
+        _hiddenLayer = LayerMask.NameToLayer("HideSideView");
+        _defaultLayer = LayerMask.NameToLayer("Default");
         SpawnNextPiece();
         SpawnPiece();
+    }
+    
+    void SetPieceLayer(Piece piece, int layer)
+    {
+        piece.gameObject.layer = layer;
+        foreach (Transform block in piece.transform)
+            block.gameObject.layer = layer;
     }
 
     private Piece NewRandomPrefab()
@@ -40,11 +52,13 @@ public class GameManager : MonoBehaviour
         _nextPiece = NewRandomPrefab();
         Vector3 position = new Vector3(0.5f, -2.5f, -0.5f);
         _nextPiece.transform.position = position;
+        SetPieceLayer(_nextPiece, _hiddenLayer);
     }
     
     private void SpawnPiece()
     {
         _currentPiece = _nextPiece;
+        SetPieceLayer(_currentPiece, _defaultLayer);
         Vector3 spawnPosition = new Vector3(0.5f + _currentPiece.spawnX, 0.5f + _currentPiece.spawnY, 1.5f);
         _currentPiece.transform.position = spawnPosition;
         _currentPiece.x = _currentPiece.spawnX;
