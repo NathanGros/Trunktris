@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,10 +15,11 @@ public class GameManager : MonoBehaviour
     private Grid _grid;
     
     private ScoreManager _scoreManager;
+    public TMP_Text scoreText;
     
     void Start()
     {
-        _scoreManager = new ScoreManager();
+        _scoreManager = new ScoreManager(scoreText);
         _grid = new Grid(_scoreManager);
         SpawnNextPiece();
         SpawnPiece();
@@ -38,7 +40,6 @@ public class GameManager : MonoBehaviour
         _nextPiece = NewRandomPrefab();
         Vector3 position = new Vector3(0.5f, -2.5f, -0.5f);
         _nextPiece.transform.position = position;
-        _scoreManager.ScorePiece();
     }
     
     private void SpawnPiece()

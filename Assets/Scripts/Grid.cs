@@ -23,6 +23,7 @@ public class Grid
 
     public void PlacePiece(Piece piece)
     {
+        _scoreManager.ScorePiece();
         Vector3 piecePosition = piece.transform.position;
 
         foreach (Transform block in piece.transform)

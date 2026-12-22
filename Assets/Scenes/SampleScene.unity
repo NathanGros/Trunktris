@@ -564,6 +564,7 @@ MonoBehaviour:
   - {fileID: 4646578478352844228, guid: a6804847e4a96a37cac5e2bc9237609b, type: 3}
   - {fileID: 4646578478352844228, guid: bb7d2e4f0d9be577eb7bafb11897665d, type: 3}
   fallInterval: 1
+  scoreText: {fileID: 1676399466}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1189,7 +1190,7 @@ GameObject:
   - component: {fileID: 1676399467}
   - component: {fileID: 1676399466}
   m_Layer: 6
-  m_Name: Score
+  m_Name: scoreText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
